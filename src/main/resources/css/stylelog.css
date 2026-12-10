@@ -1,93 +1,100 @@
 
-/* stylelog.css */
+/* ================= BACKGROUND ================= */
 
-/* ---------- Global Root ---------- */
 .root {
-    -fx-background-color: linear-gradient(to bottom right, #4A90E2, #50E3C2);
-    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-background-color: #111318;
+    -fx-font-family: "Arial";
 }
 
-/* ---------- Login Page ---------- */
-.title {
-    -fx-font-size: 24px;
-    -fx-text-fill: #ffffff;
+/* ================= LOGIN CARD ================= */
+
+.login-card {
+    -fx-background-color: #1C2028;
+    -fx-background-radius: 18px;
+    -fx-border-color: #493477;
+    -fx-border-radius: 18px;
+    -fx-border-width: 1.2px;
+}
+
+/* ================= LOGO ================= */
+
+.logo {
+    -fx-font-size: 65px;
+    -fx-text-fill: #8B5CF6;
     -fx-font-weight: bold;
 }
 
-.text-field {
-    -fx-background-radius: 10;
-    -fx-background-color: rgba(255,255,255,0.9);
-    -fx-border-radius: 10;
-    -fx-border-color: transparent;
-    -fx-padding: 10 15 10 15;
+.brand-title {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E5E7EB;
+}
+
+.brand-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: #9298A8;
+    -fx-letter-spacing: 3px;
+}
+
+/* ================= FORM ================= */
+
+.field-label {
     -fx-font-size: 14px;
-    -fx-prompt-text-fill: #999999;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E5E7EB;
 }
 
-.text-field:focused {
-    -fx-border-color: #ffffff;
+.input-field,
+.password-field {
+    -fx-background-color: #171A22;
+    -fx-border-color: #414757;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #858B9A;
+    -fx-font-size: 13px;
+    -fx-padding: 13px;
 }
 
-.checkbox {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 12px;
+.input-field:focused,
+.password-field:focused {
+    -fx-border-color: #8B5CF6;
+    -fx-border-width: 1.5px;
 }
+
+.password-container {
+    -fx-background-color: transparent;
+}
+
+.show-password {
+    -fx-text-fill: #A78BFA;
+    -fx-padding: 0 12px 0 0;
+}
+
+/* ================= LOGIN BUTTON ================= */
 
 .login-button {
-    -fx-background-color: #ffffff;
-    -fx-text-fill: #4A90E2;
-    -fx-font-size: 16px;
+    -fx-background-color: #8B5CF6;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-background-radius: 20;
-    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 8px;
+    -fx-padding: 13px;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, 2);
 }
 
 .login-button:hover {
-    -fx-background-color: #f0f0f0;
+    -fx-background-color: #7544DF;
 }
 
-.info-text {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 12px;
+.login-button:pressed {
+    -fx-background-color: #6335C5;
 }
 
-.register-link {
-    -fx-text-fill: #ffeb3b;
-    -fx-font-size: 12px;
-    -fx-underline: true;
-    -fx-cursor: hand;
-}
+/* ================= FOOTER ================= */
 
-.image-view {
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 10, 0, 0, 2);
-}
-
-.vbox {
-    -fx-alignment: center;
-    -fx-spacing: 15;
-}
-
-.label {
-    -fx-font-family: "Segoe UI", sans-serif;
-}
-
-#welcomeText {
-    -fx-font-size: 26px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #ffffff;
-}
-
-.admin-label {
-    -fx-font-size: 16px;
-    -fx-text-fill: #ffffff;
-}
-
-.table-view {
-    -fx-background-color: rgba(255, 255, 255, 0.9);
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-table-cell-border-color: transparent;
-    -fx-font-size: 14px;
+.footer-text {
+    -fx-font-size: 10px;
+    -fx-text-fill: #737989;
 }

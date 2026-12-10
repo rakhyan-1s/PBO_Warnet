@@ -15,10 +15,8 @@ public class DatabaseConnection {
 
     public DatabaseConnection() throws SQLException {
 
-        // 1. Pastikan database tersedia
         createDatabaseIfNotExists(DB_NAME);
 
-        // 2. Konfigurasi koneksi HikariCP
         HikariConfig config = new HikariConfig();
 
         config.setJdbcUrl("jdbc:mysql://localhost:3306/" + DB_NAME);

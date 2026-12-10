@@ -1,4 +1,3 @@
-
 package com.belajarjavafx.controllers.auth;
 
 import com.belajarjavafx.models.DatabaseConnection;
