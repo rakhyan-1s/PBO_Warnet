@@ -1,27 +1,27 @@
+
 package com.belajarjavafx.controllers.auth;
 
+import com.belajarjavafx.App;
 import com.belajarjavafx.models.DatabaseConnection;
 import com.belajarjavafx.models.LoginModel;
-import com.belajarjavafx.models.SessionManager;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.PasswordField;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.scene.Scene;
-import javafx.fxml.FXMLLoader;
 
 import java.io.IOException;
-import java.sql.SQLException;
+import java.net.URL;
 
 public class LoginController {
 
     private LoginModel loginModel;
-
-    private String username;
-    private String password;
 
     @FXML
     private TextField usernameField;
@@ -35,31 +35,25 @@ public class LoginController {
     @FXML
     private CheckBox showPasswordCheck;
 
-    public LoginController() {
-        try {
-            DatabaseConnection dbConnection = new DatabaseConnection();
-            this.loginModel = new LoginModel(dbConnection);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            System.err.println("Gagal terhubung ke database: " + e.getMessage());
+    @FXML
+    private Button loginButton;
+
+    @FXML
+    private Label errorLabel;
+
+    public void setLoginModel(LoginModel model) {
+        this.loginModel = model;
+    }
+
+    // Inisialisasi model: pakai koneksi global dari App.
+    private LoginModel model() {
+        if (loginModel == null) {
+            DatabaseConnection db = App.getDatabase();
+            if (db != null) {
+                loginModel = new LoginModel(db);
+            }
         }
-    }
-
-    // Getter & Setter
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
+        return loginModel;
     }
 
     // Aksi pindah ke halaman register
@@ -67,12 +61,22 @@ public class LoginController {
     private void goToRegister() {
         try {
             FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/fxml/auth/Register.fxml")
+                App.class.getResource("/fxml/auth/Register.fxml")
             );
 
             Stage stage = (Stage) usernameField.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
+            Scene scene = new Scene(loader.load(), 900, 650);
+
+            URL css = App.class.getResource("/css/stylelog.css");
+            if (css != null) scene.getStylesheets().add(css.toExternalForm());
+
+            // Pertahankan full screen saat berpindah halaman.
+            boolean layarPenuh = stage.isFullScreen();
+            stage.setScene(scene);
             stage.show();
+            if (layarPenuh && !stage.isFullScreen()) {
+                stage.setFullScreen(true);
+            }
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -83,40 +87,44 @@ public class LoginController {
     // Aksi login
     @FXML
     private void handleLogin() {
-        setUsername(usernameField.getText());
+        if (errorLabel != null) errorLabel.setVisible(false);
 
-        setPassword(passwordField.isVisible()
-            ? passwordField.getText()
-            : passwordVisibleField.getText());
+        String username = usernameField.getText().trim();
+        String password = passwordField.isVisible()
+                ? passwordField.getText()
+                : passwordVisibleField.getText();
 
-        Integer userId = loginModel.verifyLogin(getUsername(), getPassword());
+        if (username.isEmpty() || password.isEmpty()) {
+            tampilError("Username dan password wajib diisi.");
+            return;
+        }
 
-        if (userId != null) {
-            System.out.println("Login berhasil untuk user: " + getUsername());
+        LoginModel model = model();
+        if (model == null) {
+            tampilError("Database belum terhubung. Restart aplikasi.");
+            return;
+        }
+
+        String role = model.verifyLogin(username, password);
+
+        if (role != null) {
             showSuccessAlert();
-
-            String userRole = loginModel.getUserRole(getUsername());
-
-            if (userRole != null) {
-                    switch (userRole.toLowerCase()) {
-                        case "admin":
-                            loadScene("/fxml/admin/AdminDashboard.fxml");
-                            break;
-
-                        case "pelanggan":
-                            loadScene("/fxml/pelanggan/PelangganDashboard.fxml");
-                            break;
-
-                        default:
-                            System.err.println("Role pengguna tidak valid.");
-                    }
+            if ("admin".equalsIgnoreCase(role)) {
+                loadScene("/fxml/admin/AdminDashboard.fxml", "/css/app.css");
             } else {
-                System.err.println("Role user tidak ditemukan.");
+                loadScene("/fxml/pelanggan/PelangganDashboard.fxml", "/css/app.css");
             }
-
         } else {
-            System.out.println("Login gagal untuk user: " + getUsername());
             showErrorAlert();
+        }
+    }
+
+    private void tampilError(String msg) {
+        if (errorLabel != null) {
+            errorLabel.setText(msg);
+            errorLabel.setVisible(true);
+        } else {
+            showErrorAlertDialog(msg);
         }
     }
 
@@ -124,7 +132,7 @@ public class LoginController {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Berhasil Login!");
         alert.setHeaderText(null);
-        alert.setContentText(getUsername() + " berhasil login.");
+        alert.setContentText(usernameField.getText().trim() + " berhasil login.");
         alert.showAndWait();
     }
 
@@ -136,13 +144,31 @@ public class LoginController {
         alert.showAndWait();
     }
 
-    private void loadScene(String fxmlFile) {
+    private void showErrorAlertDialog(String msg) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Perhatian");
+        alert.setHeaderText(null);
+        alert.setContentText(msg);
+        alert.showAndWait();
+    }
+
+    private void loadScene(String fxmlFile, String cssFile) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
+            FXMLLoader loader = new FXMLLoader(App.class.getResource(fxmlFile));
 
             Stage stage = (Stage) usernameField.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
+            Scene scene = new Scene(loader.load(), 960, 640);
+
+            URL css = App.class.getResource(cssFile);
+            if (css != null) scene.getStylesheets().add(css.toExternalForm());
+
+            // Pertahankan full screen saat berpindah halaman (login -> dashboard).
+            boolean layarPenuh = stage.isFullScreen();
+            stage.setScene(scene);
             stage.show();
+            if (layarPenuh && !stage.isFullScreen()) {
+                stage.setFullScreen(true);
+            }
 
         } catch (IOException e) {
             e.printStackTrace();

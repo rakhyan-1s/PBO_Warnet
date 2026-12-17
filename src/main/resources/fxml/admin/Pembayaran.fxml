@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.belajarjavafx.controllers.admin.PembayaranController"
+            fx:id="rootPane"
+            styleClass="screen">
+
+    <top>
+        <HBox styleClass="header">
+            <padding>
+                <Insets top="14" right="24" bottom="14" left="24"/>
+            </padding>
+            <Label text="VOID NET" styleClass="header-title"/>
+            <Label text="Panel Admin" styleClass="header-sub"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="headerUserLabel" styleClass="header-user"/>
+            <Label text="👤" styleClass="header-icon"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" spacing="4">
+            <padding>
+                <Insets top="18" right="14" bottom="18" left="14"/>
+            </padding>
+            <Label text="MENU" styleClass="sidebar-heading"/>
+            <Button text="◧  Dashboard" fx:id="navDashboard" styleClass="sidebar-item"/>
+            <Button text="▤  Data Komputer" fx:id="navKomputer" styleClass="sidebar-item"/>
+            <Button text="☰  Data Pelanggan" fx:id="navPelanggan" styleClass="sidebar-item"/>
+            <Button text="₨  Pembayaran" fx:id="navPembayaran" styleClass="sidebar-item, active"/>
+            <Button text="▤  Laporan" fx:id="navLaporan" styleClass="sidebar-item"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="⏻  Keluar" fx:id="logoutButton" styleClass="sidebar-item, sidebar-logout"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox styleClass="content" spacing="16">
+            <padding>
+                <Insets top="26" right="28" bottom="26" left="28"/>
+            </padding>
+
+            <Label text="Pembayaran" styleClass="page-title"/>
+            <Label text="Daftar seluruh sesi penyewaan beserta status pembayarannya."
+                   styleClass="section-sub"/>
+
+            <HBox spacing="16">
+                <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Sudah Dibayar" styleClass="stat-label"/>
+                    <Label fx:id="statDibayar" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Belum Dibayar" styleClass="stat-label"/>
+                    <Label fx:id="statBelum" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card, stat-accent" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Total Pendapatan" styleClass="stat-label"/>
+                    <Label fx:id="statTotal" text="Rp 0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+
+            <TableView fx:id="tabelPembayaran" styleClass="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="ID Sesi" fx:id="kolId" prefWidth="70"/>
+                    <TableColumn text="Pelanggan" fx:id="kolNama" prefWidth="150"/>
+                    <TableColumn text="Komputer" fx:id="kolPc" prefWidth="100"/>
+                    <TableColumn text="Mulai" fx:id="kolMulai" prefWidth="150"/>
+                    <TableColumn text="Durasi" fx:id="kolDurasi" prefWidth="90"/>
+                    <TableColumn text="Total" fx:id="kolTotal" prefWidth="110"/>
+                    <TableColumn text="Status Bayar" fx:id="kolDibayar" prefWidth="110"/>
+                    <TableColumn text="Aksi" fx:id="kolAksi" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

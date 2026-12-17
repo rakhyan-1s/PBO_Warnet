@@ -67,6 +67,14 @@
                 maxWidth="Infinity"
                 styleClass="login-button"/>
 
+        <Label fx:id="errorLabel" visible="false" managed="false"
+               styleClass="error-label"
+               maxWidth="Infinity"/>
+
+        <Label text="Belum punya akun? Daftar di sini"
+               onMouseClicked="#goToRegister"
+               styleClass="link-label"/>
+
         <Label text="VOID NET © 2026"
                styleClass="footer-text"/>
 

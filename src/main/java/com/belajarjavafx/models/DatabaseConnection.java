@@ -10,8 +10,9 @@ import com.zaxxer.hikari.HikariDataSource;
 
 public class DatabaseConnection {
 
+    public static final String DB_NAME = "sistem_informasi_warnet";
+
     private final HikariDataSource dataSource;
-    private final String DB_NAME = "sistem_informasi_warnet";
 
     public DatabaseConnection() throws SQLException {
 
@@ -19,9 +20,9 @@ public class DatabaseConnection {
 
         HikariConfig config = new HikariConfig();
 
-        config.setJdbcUrl("jdbc:mysql://localhost:3306/" + DB_NAME);
-        config.setUsername("root");
-        config.setPassword("");
+        config.setJdbcUrl(dbHost() + "/" + DB_NAME);
+        config.setUsername(dbUser());
+        config.setPassword(dbPassword());
 
         config.addDataSourceProperty("cachePrepStmts", "true");
         config.addDataSourceProperty("prepStmtCacheSize", "250");
@@ -38,9 +39,10 @@ public class DatabaseConnection {
             "Berhasil terhubung ke database '" + DB_NAME + "'!"
         );
 
-        // 3. Membuat tabel sistem informasi warnet
+        // Membuat/memperbarui tabel sistem informasi warnet
         try (Connection connection = getConnection()) {
             CreateTables.setupTables(connection);
+            DataSeeder.seedAll(connection);
         }
     }
 
@@ -57,7 +59,7 @@ public class DatabaseConnection {
                 + " CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci";
 
         try (Connection connection = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/", "root", "");
+                dbHost() + "/", dbUser(), dbPassword());
              var statement = connection.createStatement()) {
 
             statement.executeUpdate(sql);
@@ -71,5 +73,25 @@ public class DatabaseConnection {
             dataSource.close();
             System.out.println("Koneksi database berhasil ditutup.");
         }
+    }
+
+    // ----- Kredensial bisa dioverride lewat environment variable -----
+    // DB_HOST, DB_USER, DB_PASSWORD (default: localhost / root / kosong)
+
+    static String dbHost() {
+        String host = System.getenv("DB_HOST");
+        return (host == null || host.isBlank())
+                ? "jdbc:mysql://localhost:3306"
+                : host;
+    }
+
+    static String dbUser() {
+        String user = System.getenv("DB_USER");
+        return (user == null || user.isBlank()) ? "root" : user;
+    }
+
+    static String dbPassword() {
+        String pass = System.getenv("DB_PASSWORD");
+        return pass == null ? "" : pass;
     }
 }

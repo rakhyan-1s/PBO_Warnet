@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.belajarjavafx.controllers.pelanggan.DetailSewaController"
+            fx:id="rootPane"
+            styleClass="screen">
+
+    <top>
+        <HBox styleClass="header">
+            <padding>
+                <Insets top="14" right="24" bottom="14" left="24"/>
+            </padding>
+            <Label text="VOID NET" styleClass="header-title"/>
+            <Label text="Area Pelanggan" styleClass="header-sub"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Beranda" fx:id="navBeranda" styleClass="header-link"/>
+            <Button text="Riwayat" fx:id="navRiwayat" styleClass="header-link"/>
+            <Label fx:id="headerUserLabel" styleClass="header-user"/>
+            <Label text="👤" styleClass="header-icon"/>
+            <Button text="⏻" fx:id="logoutButton" styleClass="header-logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox styleClass="content" spacing="18" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="26" right="40" bottom="26" left="40"/>
+            </padding>
+
+            <Label text="Detail Penyewaan" styleClass="page-title"/>
+
+            <HBox spacing="24">
+                <VBox styleClass="pc-detail-card" spacing="10" prefWidth="300">
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24"/>
+                    </padding>
+                    <Label text="🖥" styleClass="pc-icon"/>
+                    <Label fx:id="namaPcLabel" text="PC" styleClass="pc-name"/>
+                    <Label fx:id="statusLabel" text="tersedia" styleClass="badge-tersedia"/>
+                </VBox>
+
+                <VBox styleClass="pc-detail-card" spacing="10" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24"/>
+                    </padding>
+                    <Label text="Spesifikasi" styleClass="section-title"/>
+                    <Label fx:id="spekLabel" text="-" styleClass="pc-spec" wrapText="true"/>
+
+                    <Label text="Tarif" styleClass="section-title"/>
+                    <Label fx:id="tarifLabel" text="Rp 0 / jam" styleClass="pc-price"/>
+
+        <Label text="Durasi Penyewaan" styleClass="field-label"/>
+        <ComboBox fx:id="durasiBox" prefWidth="220"/>
+
+                    <Label fx:id="perkiraanLabel" text="Perkiraan total: Rp 0"
+                           styleClass="pc-spec"/>
+                </VBox>
+            </HBox>
+
+            <Button text="Sewa Sekarang" onAction="#handleSewa"
+                    styleClass="primary-button" prefWidth="280"/>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.belajarjavafx.controllers.pelanggan.PelangganDashboardController"
+            fx:id="rootPane"
+            styleClass="screen">
+
+    <top>
+        <HBox styleClass="header">
+            <padding>
+                <Insets top="14" right="24" bottom="14" left="24"/>
+            </padding>
+            <Label text="VOID NET" styleClass="header-title"/>
+            <Label text="Area Pelanggan" styleClass="header-sub"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Riwayat" fx:id="navRiwayat" styleClass="header-link"/>
+            <Label fx:id="headerUserLabel" styleClass="header-user"/>
+            <Label text="👤" styleClass="header-icon"/>
+            <Button text="⏻" fx:id="logoutButton" styleClass="header-logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox styleClass="content" spacing="18">
+            <padding>
+                <Insets top="26" right="28" bottom="26" left="28"/>
+            </padding>
+
+            <Label fx:id="sapaanLabel" text="Halo!" styleClass="page-title"/>
+
+            <VBox styleClass="hero-banner" spacing="6">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+                <Label text="Selamat datang di VOID NET" styleClass="hero-title"/>
+                <Label text="Pilih komputer yang tersedia di bawah, tentukan durasi, lalu mulai bermain."
+                       styleClass="hero-sub" wrapText="true"/>
+            </VBox>
+
+            <HBox styleClass="session-box" spacing="12" alignment="CENTER_LEFT" fx:id="sessionBox"
+                  visible="false" managed="false">
+                <Label text="⏱  Kamu punya sesi berjalan." styleClass="session-text" HBox.hgrow="ALWAYS"/>
+                <Button text="Selesai &amp; Bayar" onAction="#handleSelesai" styleClass="primary-button"/>
+            </HBox>
+
+            <Label text="Daftar Komputer" styleClass="section-title"/>
+
+            <FlowPane fx:id="gridKomputer" styleClass="pc-grid" hgap="16" vgap="16"/>
+        </VBox>
+    </center>
+</BorderPane>

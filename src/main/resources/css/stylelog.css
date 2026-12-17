@@ -98,3 +98,27 @@
     -fx-font-size: 10px;
     -fx-text-fill: #737989;
 }
+
+/* ================= TAMBAHAN (login/register) ================= */
+
+.error-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #F87171;
+    -fx-background-color: #2A1A1E;
+    -fx-border-color: #7F2C3A;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-wrap-text: true;
+}
+
+.link-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #A78BFA;
+    -fx-cursor: hand;
+}
+
+.link-label:hover {
+    -fx-text-fill: #C4B5FD;
+    -fx-underline: true;
+}
